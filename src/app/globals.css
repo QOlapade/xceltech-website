@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Xcel Tech Signet palette — verbatim from /workspace/brand/xceltech/brand.json */
+@theme {
+  --color-oxblood: #6e1a28;
+  --color-gold: #c6a35a;
+  --color-ivory: #f3ebe1;
+  --color-ink: #1a1210;
+  --color-paper: #faf6f1;
+  --font-display: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-sans: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
