@@ -23,20 +23,78 @@ const sourceSans = localFont({
   display: "swap",
 });
 
+const title = "Xcel Tech · Done-for-you websites and managed hosting in Port Harcourt";
+const description =
+  "I build simple, done-for-you websites for Nigerian businesses, schools, churches and clinics, on a .com.ng in your name, and look after the hosting. Chat on WhatsApp: 08140469804.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Xcel Tech · Done-for-you websites and managed hosting in Port Harcourt",
-  description:
-    "I build simple, done-for-you websites for Nigerian businesses, schools, churches and clinics, on a .com.ng in your name, and look after the hosting. Chat on WhatsApp: 08140469804.",
+  title,
+  description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Xcel Tech · Your business website, done for you",
     description: "Done-for-you websites and managed web hosting from Port Harcourt, Nigeria.",
-    url: site.url,
+    url: "/",
     siteName: site.name,
     locale: "en_NG",
     type: "website",
   },
-  robots: { index: false, follow: false }, // local review build: flip at publish gate
+  twitter: {
+    card: "summary_large_image",
+    title: "Xcel Tech · Your business website, done for you",
+    description: "Done-for-you websites and managed web hosting from Port Harcourt, Nigeria.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+/**
+ * Structured data. Only facts already shown on the site: name, city, WhatsApp number, emails.
+ * No street address, reviews or ratings.
+ */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      legalName: site.owner,
+      url: `${site.url}/`,
+      logo: `${site.url}/brand/favicon-512.png`,
+      email: site.emailQuadri,
+      telephone: `+${site.whatsappLink.replace("https://wa.me/", "")}`,
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${site.url}/#localbusiness`,
+      name: site.name,
+      url: `${site.url}/`,
+      image: `${site.url}/opengraph-image.png`,
+      logo: `${site.url}/brand/favicon-512.png`,
+      description,
+      email: site.emailQuadri,
+      telephone: `+${site.whatsappLink.replace("https://wa.me/", "")}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.city,
+        addressCountry: "NG",
+      },
+      areaServed: site.country,
+      parentOrganization: { "@id": `${site.url}/#organization` },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -48,7 +106,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-NG" className={`${cinzel.variable} ${sourceSans.variable}`}>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

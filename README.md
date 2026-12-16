@@ -2,7 +2,7 @@
 
 Done-for-you websites and managed web hosting. Xcel Tech is owned and run by Excel Palace Global Concept, Port Harcourt, Nigeria.
 
-**Status: local review build only.** No deploy, no public URL, no DNS changes until Quadri clears the publish gate. `robots` is set to `noindex` in `src/app/layout.tsx` — flip it at publish.
+**Status: local review build only.** No deploy, no public URL, no DNS changes until Quadri clears the publish gate. The site went live for indexing on 16 Dec 2026: `robots` now allows indexing, and `src/app/sitemap.ts` and `src/app/robots.ts` generate the sitemap and robots.txt.
 
 ## Stack
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · local fonts via `next/font/local`.

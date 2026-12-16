@@ -5,7 +5,8 @@
 export const site = {
   name: "Xcel Tech",
   domain: "xceltech.com.ng",
-  url: "https://xceltech.com.ng",
+  /** Canonical host: the apex xceltech.com.ng 308-redirects to www on Vercel. */
+  url: "https://www.xceltech.com.ng",
   owner: "Excel Palace Global Concept",
   ownerLine: "Xcel Tech is owned and run by Excel Palace Global Concept.",
   city: "Port Harcourt",
