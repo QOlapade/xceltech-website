@@ -12,6 +12,7 @@ import {
   PinIcon,
   ServerIcon,
 } from "@/components/icons";
+import { availableProducts, businessServices, productsInDevelopment } from "@/lib/catalogue";
 import { site, waLink } from "@/lib/site";
 
 /* ---------- Shared bits ---------- */
@@ -81,14 +82,6 @@ function SectionHeading({
       </h2>
       {intro && <p className={`mt-4 text-lg leading-relaxed ${light ? "text-ivory/85" : "text-ink/75"}`}>{intro}</p>}
     </div>
-  );
-}
-
-function DraftBadge() {
-  return (
-    <span className="inline-flex items-center rounded-md border border-dashed border-oxblood/60 bg-oxblood/5 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-oxblood">
-      DRAFT PLACEHOLDER COPY
-    </span>
   );
 }
 
@@ -235,6 +228,14 @@ const faqs: { q: string; a: string }[] = [
   {
     q: "How many email addresses do I get on Keep?",
     a: "One business email on your domain. Extra mailboxes are ₦1,000 a month each. If you want a fuller inbox, I can upgrade you to Zoho Mail for ₦2,000 a month per user.",
+  },
+  {
+    q: "Do you sell internet subscriptions?",
+    a: "No. I install and manage the network inside your building. Your internet subscription stays with your own provider.",
+  },
+  {
+    q: "How much does a network or IT support cost?",
+    a: "It depends on your building, the equipment and how much support you want. Message me, and I'll quote before any work starts.",
   },
   { q: "Where is my site hosted?", a: "On proper web hosting, not on a computer in someone's house." },
 ];
@@ -446,20 +447,15 @@ export default function Home() {
                     me to host and look after it, message me and I&apos;ll quote you.
                   </p>
                 </div>
-                <DraftBadge />
               </div>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 {hostingTiers.map((t) => (
-                  <div key={t.name} className="flex flex-col rounded-xl border border-dashed border-oxblood/35 bg-white p-5">
+                  <div key={t.name} className="flex flex-col rounded-xl border border-oxblood/15 bg-white p-5">
                     <div className="flex items-center gap-2 text-oxblood">
                       <BuildingIcon className="h-5 w-5" />
                       <h4 className="text-lg font-bold">{t.name}</h4>
                     </div>
                     <p className="mt-2 text-[15px] text-ink/70">{t.for}</p>
-                    <p className="mt-4 text-xl font-bold text-ink">Request quote</p>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-oxblood/80">
-                      DRAFT PLACEHOLDER COPY · plan details pending approval
-                    </p>
                     <div className="mt-auto pt-5">
                       <WhatsAppButton
                         variant="outline"
@@ -503,10 +499,100 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Networks and IT */}
+        <section id="services" className="scroll-mt-20 bg-paper">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+            <SectionHeading
+              eyebrow="Networks and IT"
+              title="Wi-Fi and IT for your business, set up and looked after"
+              intro="Every building is different, so I look at yours and quote before any work starts."
+            />
+            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              {businessServices.map((s) => (
+                <article key={s.name} className="flex flex-col rounded-2xl border border-oxblood/15 bg-white p-6 sm:p-7">
+                  <h3 className="font-display text-2xl font-bold tracking-wide text-oxblood">{s.name}</h3>
+                  <p className="mt-2 text-[15px] text-ink/70">{s.for}</p>
+                  <ul className="mt-5 space-y-2.5 border-t border-gold/50 pt-5 text-[15px] text-ink/85">
+                    {s.items.map((i) => (
+                      <li key={i} className="flex gap-2.5">
+                        <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-oxblood" />
+                        <span>{i}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-6">
+                    <WhatsAppButton message={s.message} variant="outline" className="w-full">
+                      {s.cta}
+                    </WhatsAppButton>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-ink/65">
+              I set up and manage your network. Your internet subscription stays with your own provider.
+            </p>
+          </div>
+        </section>
+
+        {/* Software products */}
+        <section id="products" className="scroll-mt-20 border-y border-oxblood/10 bg-ivory">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+            <SectionHeading
+              eyebrow="Software products"
+              title="Apps I'm building for everyday problems"
+              intro="Two are open to try now. The rest are still being built."
+            />
+            <div className="mt-10 grid gap-5 lg:grid-cols-2">
+              {availableProducts.map((p) => (
+                <article key={p.name} className="flex flex-col rounded-2xl border border-oxblood/15 bg-white p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-display text-2xl font-bold tracking-wide text-oxblood">{p.name}</h3>
+                    <span className="shrink-0 rounded-full bg-oxblood px-3 py-1 text-xs font-semibold text-ivory">
+                      {p.status}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-lg font-semibold text-ink">{p.tagline}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{p.body}</p>
+                  <p className="mt-3 text-sm text-ink/65">{p.note}</p>
+                  <div className="mt-auto pt-6">
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center rounded-full border border-oxblood/30 px-6 py-3 text-base font-semibold text-oxblood transition hover:bg-oxblood/5 sm:w-auto"
+                    >
+                      {p.cta}
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <h3 className="mt-14 text-2xl font-bold text-oxblood">In development</h3>
+            <p className="mt-2 max-w-2xl text-[15px] text-ink/75">
+              You can&apos;t buy these yet. If one would help your business, tell me and I&apos;ll let you know when
+              it&apos;s ready to try.
+            </p>
+            <dl className="mt-6 grid gap-x-10 sm:grid-cols-2">
+              {productsInDevelopment.map((p) => (
+                <div key={p.name} className="border-t border-oxblood/15 py-4">
+                  <dt className="text-lg font-bold text-ink">{p.name}</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-ink/75">{p.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8">
+              <WhatsAppButton variant="outline" message="Hi Quadri, I'd like to hear about one of your software products.">
+                Tell me which one
+              </WhatsAppButton>
+            </div>
+          </div>
+        </section>
+
         {/* 6. How it works */}
         <section id="how-it-works" className="scroll-mt-20 bg-ink text-ivory">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-            <SectionHeading eyebrow="How it works" title="Four steps, then you're live" light />
+            <SectionHeading eyebrow="How it works" title="Your website in four steps" light />
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((s, i) => (
                 <li key={s} className="rounded-2xl border border-ivory/10 bg-ivory/[0.04] p-6">
@@ -631,7 +717,8 @@ export default function Home() {
               className="h-12 w-auto"
             />
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
-              Done-for-you websites and managed web hosting for Nigerian businesses, schools, churches and clinics.
+              Done-for-you websites, managed hosting, business networks and IT support for Nigerian businesses, schools,
+              churches and clinics.
             </p>
           </div>
           <div>
@@ -666,6 +753,8 @@ export default function Home() {
               <li>
                 <a href="#websites" className="hover:underline">Websites</a> ·{" "}
                 <a href="#hosting" className="hover:underline">Hosting</a> ·{" "}
+                <a href="#services" className="hover:underline">Networks &amp; IT</a> ·{" "}
+                <a href="#products" className="hover:underline">Products</a> ·{" "}
                 <a href="#faq" className="hover:underline">FAQ</a>
               </li>
             </ul>
