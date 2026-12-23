@@ -22,9 +22,10 @@ npx next start -H 127.0.0.1 -p 3055
 
 ## Lead form → `POST /api/lead`
 Body: `{ fullName, email, phone?, interest, note?, consent: true }`, where `interest` is one of
-`Done-for-You Website | Managed Hosting | Website + Hosting | Newsletter / Updates`.
+`Done-for-You Website | Managed Hosting | Website + Hosting | Business Network | Managed Wi-Fi | IT Support | Software Products | Newsletter / Updates`.
 - 400 `{ ok:false, errors }` on invalid input · 200 `{ ok:true, mode:"stub"|"live", ... }` on success · 502 if Brevo is configured and rejects.
 - `src/lib/brevo.ts` is a stub until `BREVO_API_KEY` + `BREVO_LIST_ID` are set (see `.env.example`).
 
-## Placeholder copy
-Hosting-only tiers in the Hosting section are marked **DRAFT PLACEHOLDER COPY / Request quote** until Quadri approves official hosting prices.
+## Services and products
+Networks, Wi-Fi, IT support and the software products live in `src/lib/catalogue.ts`. Keep each product's status true to what a
+visitor can use today. These services and the hosting-only plans show no prices ("Request quote") until Quadri approves them.

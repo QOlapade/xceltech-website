@@ -8,6 +8,8 @@ import { ChatIcon, CloseIcon, MenuIcon } from "./icons";
 const NAV = [
   { href: "#websites", label: "Websites" },
   { href: "#hosting", label: "Hosting" },
+  { href: "#services", label: "Networks & IT" },
+  { href: "#products", label: "Products" },
   { href: "#how-it-works", label: "How It Works" },
   { href: "#faq", label: "FAQ" },
   { href: "#quote", label: "Get a Quote" },

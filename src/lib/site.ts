@@ -30,6 +30,10 @@ export const SERVICE_INTERESTS = [
   "Done-for-You Website",
   "Managed Hosting",
   "Website + Hosting",
+  "Business Network",
+  "Managed Wi-Fi",
+  "IT Support",
+  "Software Products",
   "Newsletter / Updates",
 ] as const;
 
